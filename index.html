@@ -207,8 +207,15 @@
         .then(res => res.json())
         .then(data => {
             const tbody = document.getElementById('inventoryBody');
-            tbody.innerHTML = data.length ? "" : '<tr><td colspan="4" style="text-align:center;">無庫存資料</td></tr>';
-            
+
+         // 關鍵核心：每次清單送進來前，先徹底把舊的 HTML 清空，防止重複疊加！
+        tbody.innerHTML = ""; 
+        
+        if (!data || data.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">無庫存資料</td></tr>';
+            return;
+        }
+  
             data.forEach(item => {
                 const curPrice = Number(item.price);
                 const avgCost = Number(item.avgCost);
