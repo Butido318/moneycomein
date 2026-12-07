@@ -77,18 +77,12 @@
 </head>
 <body>
 <!-- 工作站版填入首頁網址；獨立交付時將 data-home 留空。 -->
-<nav id="workspace-bar" data-home="https://do-ai-hub-preview.abuzzbutton2.chatgpt.site/" aria-label="工作站導覽" hidden>
-  <a><strong>Do AI Hub</strong><span>返回工作站首頁</span></a>
-</nav>
-<style>
-  #workspace-bar { position: sticky; top: 0; z-index: 10; margin: -10px -10px 10px; background: #193a33; border-bottom: 2px solid #be964c; }
-  #workspace-bar a { display: flex; align-items: center; justify-content: space-between; min-height: 48px; max-width: 800px; margin: auto; padding: 0 16px; color: #f2e4c4; text-decoration: none; }
-  #workspace-bar span { font-size: .85rem; }
-</style>
+<nav id="workspace-bar" data-home="https://do-ai-hub-preview.abuzzbutton2.chatgpt.site/" aria-label="工作站" hidden><a class="hubHome" target="_top" aria-label="Do AI Hub 首頁"><div class="logo">D</div><div><b>Do AI Hub</b><span>My Space. My AI. My Future.</span></div><div class="bell" aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 17h14l-1-6c0-8-12-8-12 0zM10 20q2 2 4 0"/></svg></div><div class="avatar">Do</div></a></nav>
+<style>#workspace-bar{position:sticky;top:0;z-index:12;height:70px;background:#193a33;color:#e8d9b6;border-bottom:3px solid #be964c;padding:0;border-radius:0}#workspace-bar .hubHome{display:flex;align-items:center;gap:10px;height:100%;width:100%;padding:9px 15px;color:#e8d9b6;text-decoration:none;box-sizing:border-box}#workspace-bar .hubHome div{margin:0;padding:0;max-width:none}#workspace-bar .hubHome b,.hubHome span{display:block}#workspace-bar .hubHome b{font-size:22px}#workspace-bar .hubHome span{font-size:12px}#workspace-bar .hubHome .logo,.hubHome .avatar{display:grid;place-items:center;flex:none}#workspace-bar .hubHome .logo{width:38px;height:38px;border:1px solid #be964c;border-radius:10px;font-size:24px}#workspace-bar .hubHome .bell{margin-left:auto}#workspace-bar .hubHome .avatar{width:32px;height:32px;background:#e8d9b6;color:#193a33;border-radius:50%}#workspace-bar{box-sizing:border-box;margin:-10px -10px 10px}#workspace-bar [class],#workspace-bar div{box-sizing:border-box}#workspace-bar .bell svg{color:#e8d9b6}#workspace-bar .avatar{color:#193a33}</style>
 <script>
   (() => {
     const bar = document.getElementById('workspace-bar');
-    if (bar.dataset.home && window.self === window.top) {
+    if (bar.dataset.home) {
       bar.querySelector('a').href = bar.dataset.home;
       bar.hidden = false;
     }
