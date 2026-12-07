@@ -76,6 +76,24 @@
     </style>
 </head>
 <body>
+<!-- 工作站版填入首頁網址；獨立交付時將 data-home 留空。 -->
+<nav id="workspace-bar" data-home="https://do-ai-hub-preview.abuzzbutton2.chatgpt.site/" aria-label="工作站導覽" hidden>
+  <a><strong>Do AI Hub</strong><span>返回工作站首頁</span></a>
+</nav>
+<style>
+  #workspace-bar { position: sticky; top: 0; z-index: 10; margin: -10px -10px 10px; background: #193a33; border-bottom: 2px solid #be964c; }
+  #workspace-bar a { display: flex; align-items: center; justify-content: space-between; min-height: 48px; max-width: 800px; margin: auto; padding: 0 16px; color: #f2e4c4; text-decoration: none; }
+  #workspace-bar span { font-size: .85rem; }
+</style>
+<script>
+  (() => {
+    const bar = document.getElementById('workspace-bar');
+    if (bar.dataset.home && window.self === window.top) {
+      bar.querySelector('a').href = bar.dataset.home;
+      bar.hidden = false;
+    }
+  })();
+</script>
 
 <div class="container">
     <header><h1>MONEYCOMEIN</h1></header>
