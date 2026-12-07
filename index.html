@@ -82,7 +82,7 @@
 <script>
   (() => {
     const bar = document.getElementById('workspace-bar');
-    if (bar.dataset.home) {
+    if (bar.dataset.home && new URLSearchParams(location.search).get("hubHeader") !== "off") {
       bar.querySelector('a').href = bar.dataset.home;
       bar.hidden = false;
     }
